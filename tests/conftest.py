@@ -108,7 +108,7 @@ def register_image(request: pytest.FixtureRequest) -> RegisterImage:
         "holding": {
             # Status, holding space 2001..2002
             2001: 0,  # fault word: no faults
-            2002: 1,  # operating state: RUNNING
+            2002: 1,  # state word: bit 0 set = running
             # Readings, holding space 2003..2004
             2003: 60,  # running capacity in %
             2004: 450,  # power in W

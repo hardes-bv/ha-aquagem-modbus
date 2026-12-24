@@ -1,7 +1,7 @@
 """Tests for the Aquagem Modbus sensor platform.
 
-The sensors publish the pump's operating state, running capacity, power, and
-the optional V1.5 diagnostics (energy, mode code, software version).
+The sensors publish the pump's running capacity, power, and the optional
+V1.5 diagnostics (energy, mode code, software version).
 """
 
 from __future__ import annotations
@@ -12,34 +12,9 @@ from homeassistant.helpers.device_registry import DeviceRegistry
 from modbus_connection import ModbusError
 from modbus_connection.mock import MockModbusConnection
 from pytest_homeassistant_custom_component.common import MockConfigEntry
-from syrupy.assertion import SnapshotAssertion
 
 from custom_components.aquagem_modbus.const import DOMAIN, unique_id_for
 from tests.conftest import DEFAULT_UNIT
-
-
-async def test_operating_state_value(
-    hass: HomeAssistant,
-    init_integration: MockConfigEntry,
-) -> None:
-    """The operating state sensor reports the pump state."""
-    state = hass.states.get("sensor.aquagem_pump_operating_state")
-    assert state is not None
-    assert state.state == "running"
-    assert state.attributes["friendly_name"] == "Aquagem Pump Operating State"
-    assert state.attributes["device_class"] == "enum"
-    assert state.attributes["options"] == ["stopped", "running"]
-
-
-async def test_operating_state_snapshot(
-    hass: HomeAssistant,
-    init_integration: MockConfigEntry,
-    snapshot: SnapshotAssertion,
-) -> None:
-    """The operating state sensor state matches the snapshot."""
-    state = hass.states.get("sensor.aquagem_pump_operating_state")
-    assert state is not None
-    assert state == snapshot
 
 
 @pytest.mark.parametrize(

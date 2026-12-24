@@ -1,6 +1,7 @@
 """Tests for the Aquagem Modbus binary sensor platform.
 
-The binary sensors expose the pump's fault flags: one overall ``fault_active``
+The binary sensors expose the pump's running state and fault flags: one
+``running`` sensor for the pump-on state, one overall ``fault_active``
 sensor plus one sensor per individual fault bit in the fault word.
 """
 
@@ -9,6 +10,46 @@ from __future__ import annotations
 import pytest
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+
+async def test_running_value(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+) -> None:
+    """The running sensor reports on when the pump is running."""
+    state = hass.states.get("binary_sensor.aquagem_pump_running")
+    assert state is not None
+    assert state.state == "on"
+    assert state.attributes["friendly_name"] == "Aquagem Pump Running"
+    assert state.attributes["device_class"] == "running"
+
+
+@pytest.mark.parametrize(
+    "register_image",
+    [
+        {
+            "holding": {
+                2001: 0,
+                2002: 0,  # bit 0 cleared: not running
+                2003: 0,
+                2004: 0,
+                2007: 12345,
+                2008: 15,
+                2009: 105,
+                3001: 0,
+            },
+        }
+    ],
+    indirect=True,
+)
+async def test_running_value_stopped(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+) -> None:
+    """The running sensor reports off when the pump is stopped."""
+    state = hass.states.get("binary_sensor.aquagem_pump_running")
+    assert state is not None
+    assert state.state == "off"
 
 
 async def test_fault_active_value(
