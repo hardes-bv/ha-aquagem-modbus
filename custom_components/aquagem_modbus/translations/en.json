@@ -1,0 +1,131 @@
+{
+  "config": {
+    "flow_title": "Aquagem pump",
+    "step": {
+      "user": {
+        "title": "Choose a connection method",
+        "menu_options": {
+          "tcp": "Modbus TCP gateway",
+          "serial": "Serial port"
+        }
+      },
+      "tcp": {
+        "title": "Connect via Modbus TCP",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit": "Modbus unit ID"
+        }
+      },
+      "serial": {
+        "title": "Connect via serial port",
+        "data": {
+          "device": "Serial device",
+          "unit": "Modbus unit ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the pump. Check the connection details and that the device is powered on, then try again.",
+      "not_an_aquagem": "The device at this address does not look like an Aquagem pump.",
+      "unknown": "Unexpected error while probing the pump."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "fault_active": {
+        "name": "Fault Active"
+      },
+      "fault_dc_voltage_abnormal": {
+        "name": "Fault: DC Voltage Abnormal"
+      },
+      "fault_ac_current_sampling_error": {
+        "name": "Fault: AC Current Sampling Error"
+      },
+      "fault_phase_loss": {
+        "name": "Fault: Phase Loss"
+      },
+      "fault_main_drive_error": {
+        "name": "Fault: Main Drive Error"
+      },
+      "fault_heatsink_sensor_error": {
+        "name": "Fault: Heatsink Sensor Error"
+      },
+      "fault_heatsink_overheat": {
+        "name": "Fault: Heatsink Overheat"
+      },
+      "fault_output_current_limit": {
+        "name": "Fault: Output Current Limit"
+      },
+      "fault_input_voltage_abnormal": {
+        "name": "Fault: Input Voltage Abnormal"
+      },
+      "fault_no_water": {
+        "name": "Fault: No Water"
+      },
+      "fault_display_comm_error": {
+        "name": "Fault: Display Comm Error"
+      },
+      "fault_display_eeprom_error": {
+        "name": "Fault: Display EEPROM Error"
+      },
+      "fault_rtc_error": {
+        "name": "Fault: RTC Error"
+      },
+      "fault_main_eeprom_error": {
+        "name": "Fault: Main EEPROM Error"
+      },
+      "fault_motor_current_detection_error": {
+        "name": "Fault: Motor Current Detection Error"
+      },
+      "fault_motor_power_overload": {
+        "name": "Fault: Motor Power Overload"
+      },
+      "fault_pfc_protection": {
+        "name": "Fault: PFC Protection"
+      }
+    },
+    "number": {
+      "capacity": {
+        "name": "Capacity"
+      }
+    },
+    "sensor": {
+      "operating_state": {
+        "name": "Operating State",
+        "state": {
+          "stopped": "Stopped",
+          "running": "Running"
+        }
+      },
+      "running_capacity": {
+        "name": "Running Capacity"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "energy": {
+        "name": "Energy"
+      },
+      "mode_code": {
+        "name": "Mode Code"
+      },
+      "software_version": {
+        "name": "Software Version"
+      }
+    },
+    "switch": {
+      "pump_power": {
+        "name": "Pump Power"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Could not write the setting to the pump: {error}"
+    }
+  }
+}

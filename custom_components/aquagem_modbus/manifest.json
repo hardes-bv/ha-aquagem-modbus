@@ -1,0 +1,21 @@
+{
+  "domain": "aquagem_modbus",
+  "name": "Aquagem (Modbus)",
+  "codeowners": ["@ringods"],
+  "config_flow": true,
+  "dependencies": [
+    "modbus",
+    "usb"
+  ],
+  "documentation": "https://github.com/hardes-bv/ha-aquagem-modbus",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/hardes-bv/ha-aquagem-modbus/issues",
+  "loggers": [
+    "custom_components.aquagem_modbus",
+    "aquagem_modbus"
+  ],
+  "quality_scale": "bronze",
+  "requirements": ["aquagem-modbus==0.1.0"],
+  "version": "0.1.0"
+}
