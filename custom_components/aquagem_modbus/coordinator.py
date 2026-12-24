@@ -21,6 +21,7 @@ from homeassistant.helpers.update_coordinator import (
 from modbus_connection import ModbusError
 
 from aquagem_modbus import Aquagem
+from aquagem_modbus.diagnostics import Diagnostics
 from aquagem_modbus.readings import Readings
 from aquagem_modbus.settings import Settings
 from aquagem_modbus.status import Status
@@ -69,7 +70,7 @@ class AquagemDataUpdateCoordinator(DataUpdateCoordinator[Status]):
         return self._pump.readings
 
     @property
-    def diagnostics(self) -> object | None:
+    def diagnostics(self) -> Diagnostics | None:
         """The latest diagnostics polled from the pump, or ``None`` when absent."""
         return self._pump.diagnostics
 
