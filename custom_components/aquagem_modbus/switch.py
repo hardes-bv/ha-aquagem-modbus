@@ -1,7 +1,7 @@
 """Switch platform for the Aquagem Modbus integration.
 
-Exposes the pump's power state as a switch. The switch reads the operating
-state register for its on/off state; turning it on writes the last-known
+Exposes the pump's power state as a switch. The switch reads the running
+state for its on/off state; turning it on writes the last-known
 capacity (or a default) to the command register, turning it off writes 0.
 """
 
@@ -13,8 +13,6 @@ from homeassistant.components.switch import SwitchEntity, SwitchEntityDescriptio
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-
-from aquagem_modbus import OperatingState
 
 from .coordinator import AquagemDataUpdateCoordinator
 from .entity import AquagemEntity
@@ -62,7 +60,7 @@ class PumpPowerSwitch(AquagemEntity, SwitchEntity):
     @override
     def available(self) -> bool:
         """Unavailable until a usable value has been reported."""
-        return super().available and self._operating_state is not None
+        return super().available and self._running is not None
 
     @property
     @override
@@ -74,9 +72,9 @@ class PumpPowerSwitch(AquagemEntity, SwitchEntity):
         )
 
     @property
-    def _operating_state(self) -> OperatingState | None:
-        """The raw operating state, or ``None`` when not reported."""
-        return self.coordinator.status.operating_state
+    def _running(self) -> bool | None:
+        """Whether the pump is running, or ``None`` when not reported."""
+        return self.coordinator.status.running
 
     @property
     def _command(self) -> int | None:
@@ -87,10 +85,7 @@ class PumpPowerSwitch(AquagemEntity, SwitchEntity):
     @override
     def is_on(self) -> bool | None:
         """Whether the pump is running."""
-        state = self._operating_state
-        if state is None:
-            return None
-        return state == OperatingState.RUNNING
+        return self._running
 
     @override
     async def async_turn_on(self, **kwargs: object) -> None:

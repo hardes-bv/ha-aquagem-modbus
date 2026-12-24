@@ -10,7 +10,7 @@ from __future__ import annotations
 from unittest import mock
 
 import pytest
-from aquagem_modbus import Aquagem, OperatingState
+from aquagem_modbus import Aquagem
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import CoreState, HomeAssistant
 from homeassistant.helpers.update_coordinator import UpdateFailed
@@ -123,7 +123,7 @@ async def test_coordinator_reads_status(
     await coordinator.async_refresh()
 
     assert coordinator.last_update_success is True
-    assert coordinator.status.operating_state is OperatingState.RUNNING
+    assert coordinator.status.running is True
     assert coordinator.readings.running_capacity == 60
     assert coordinator.readings.power == 450
 

@@ -1,6 +1,7 @@
 """Binary sensor platform for the Aquagem Modbus integration.
 
-Exposes the pump's fault flags as binary sensors: one overall ``fault_active``
+Exposes the pump's running state and fault flags as binary sensors: one
+``running`` sensor for the pump-on state, one overall ``fault_active``
 sensor plus one sensor per individual fault bit in the fault word.
 """
 
@@ -32,6 +33,11 @@ class FaultEntityDescription(BinarySensorEntityDescription):
     value_fn: Callable[[AquagemDataUpdateCoordinator], bool | None]
 
 
+def _running(coordinator: AquagemDataUpdateCoordinator) -> bool | None:
+    """Whether the pump is running."""
+    return coordinator.status.running
+
+
 def _fault_active(coordinator: AquagemDataUpdateCoordinator) -> bool | None:
     """Whether any fault flag is set."""
     return coordinator.status.fault_active
@@ -51,6 +57,13 @@ def _make_fault_fn(
     return _value
 
 
+RUNNING: Final = FaultEntityDescription(
+    key="running",
+    translation_key="running",
+    device_class=BinarySensorDeviceClass.RUNNING,
+    value_fn=_running,
+)
+
 FAULT_ACTIVE: Final = FaultEntityDescription(
     key="fault_active",
     translation_key="fault_active",
@@ -69,7 +82,7 @@ FAULT_DESCRIPTIONS: Final = tuple(
     for flag in FaultFlag
 )
 
-BINARY_SENSOR_DESCRIPTIONS: Final = (FAULT_ACTIVE, *FAULT_DESCRIPTIONS)
+BINARY_SENSOR_DESCRIPTIONS: Final = (RUNNING, FAULT_ACTIVE, *FAULT_DESCRIPTIONS)
 
 
 class AquagemBinarySensor(AquagemEntity, BinarySensorEntity):

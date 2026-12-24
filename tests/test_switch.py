@@ -1,6 +1,6 @@
 """Tests for the Aquagem Modbus switch platform.
 
-The pump power switch reads the operating state register for its on/off state;
+The pump power switch reads the running state for its on/off state;
 turning it on writes the last-known capacity to the command register, turning
 it off writes 0.
 """
@@ -42,7 +42,7 @@ async def test_switch_value(
         {
             "holding": {
                 2001: 0,
-                2002: 0,  # STOPPED
+                2002: 0,  # bit 0 cleared: not running
                 2003: 0,
                 2004: 0,
                 2007: 12345,

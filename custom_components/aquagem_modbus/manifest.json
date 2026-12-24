@@ -16,6 +16,6 @@
     "aquagem_modbus"
   ],
   "quality_scale": "bronze",
-  "requirements": ["aquagem-modbus==0.1.0"],
-  "version": "0.1.0"
+  "requirements": ["aquagem-modbus==0.2.0"],
+  "version": "0.2.0"
 }

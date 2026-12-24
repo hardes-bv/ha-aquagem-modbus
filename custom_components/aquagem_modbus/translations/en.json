@@ -36,6 +36,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "running": {
+        "name": "Running"
+      },
       "fault_active": {
         "name": "Fault Active"
       },
@@ -94,13 +97,6 @@
       }
     },
     "sensor": {
-      "operating_state": {
-        "name": "Operating State",
-        "state": {
-          "stopped": "Stopped",
-          "running": "Running"
-        }
-      },
       "running_capacity": {
         "name": "Running Capacity"
       },

@@ -1,8 +1,8 @@
 """Sensor platform for the Aquagem Modbus integration.
 
-Publishes the live readings from the pump's holding registers: operating
-state, running capacity, power, and the optional V1.5 diagnostics (energy,
-mode code, software version).
+Publishes the live readings from the pump's holding registers: running
+capacity, power, and the optional V1.5 diagnostics (energy, mode code,
+software version).
 """
 
 from __future__ import annotations
@@ -37,12 +37,6 @@ class ReadingEntityDescription(SensorEntityDescription):
     value_fn: Callable[[AquagemDataUpdateCoordinator], float | int | str | None]
 
 
-def _operating_state(coordinator: AquagemDataUpdateCoordinator) -> str | None:
-    """The operating state as a lowercase enum option, or ``None``."""
-    state = coordinator.status.operating_state
-    return state.name.lower() if state is not None else None
-
-
 def _energy(coordinator: AquagemDataUpdateCoordinator) -> float | None:
     """The energy consumption from the optional diagnostics block."""
     diagnostics = coordinator.diagnostics
@@ -60,14 +54,6 @@ def _software_version(coordinator: AquagemDataUpdateCoordinator) -> int | None:
     diagnostics = coordinator.diagnostics
     return diagnostics.software_version if diagnostics is not None else None
 
-
-OPERATING_STATE: Final = ReadingEntityDescription(
-    key="operating_state",
-    translation_key="operating_state",
-    device_class=SensorDeviceClass.ENUM,
-    options=["stopped", "running"],
-    value_fn=_operating_state,
-)
 
 RUNNING_CAPACITY: Final = ReadingEntityDescription(
     key="running_capacity",
@@ -110,7 +96,6 @@ SOFTWARE_VERSION: Final = ReadingEntityDescription(
 )
 
 READING_DESCRIPTIONS: Final = (
-    OPERATING_STATE,
     RUNNING_CAPACITY,
     POWER,
     ENERGY,
